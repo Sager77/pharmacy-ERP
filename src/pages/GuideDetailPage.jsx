@@ -15,6 +15,38 @@ import {
   TagIcon
 } from '../components/Icons';
 
+// Utility to parse inline markdown: **bold**, *italic*, and `code`
+function renderFormattedText(text) {
+  if (!text || typeof text !== 'string') return text;
+  
+  const tokens = text.split(/(\*\*[\s\S]*?\*\*|\*[\s\S]*?\*|`[\s\S]*?`)/g);
+  
+  return tokens.map((token, i) => {
+    if (token.startsWith('**') && token.endsWith('**') && token.length >= 4) {
+      return (
+        <strong key={i} className="font-bold text-slate-900">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (token.startsWith('*') && token.endsWith('*') && token.length >= 2) {
+      return (
+        <em key={i} className="italic text-slate-800">
+          {token.slice(1, -1)}
+        </em>
+      );
+    }
+    if (token.startsWith('`') && token.endsWith('`') && token.length >= 2) {
+      return (
+        <code key={i} className="px-1.5 py-0.5 rounded bg-slate-100 text-huntmora-700 font-mono text-xs">
+          {token.slice(1, -1)}
+        </code>
+      );
+    }
+    return token;
+  });
+}
+
 export const GuideDetailPage = () => {
   const { slug } = useParams();
   const guide = guides.find((g) => g.slug === slug);
@@ -144,7 +176,7 @@ export const GuideDetailPage = () => {
               const headingText = trimmed.replace('### ', '');
               return (
                 <h3 key={index} className="text-2xl font-bold text-slate-900 pt-6 border-t border-slate-100">
-                  {headingText}
+                  {renderFormattedText(headingText)}
                 </h3>
               );
             }
@@ -153,7 +185,7 @@ export const GuideDetailPage = () => {
               const headingText = trimmed.replace('#### ', '');
               return (
                 <h4 key={index} className="text-lg font-bold text-slate-900 pt-3">
-                  {headingText}
+                  {renderFormattedText(headingText)}
                 </h4>
               );
             }
@@ -177,7 +209,7 @@ export const GuideDetailPage = () => {
                           <tr key={rIdx} className={isHeader ? 'bg-slate-100 font-bold text-slate-900' : 'bg-white'}>
                             {cols.map((col, cIdx) => (
                               <td key={cIdx} className="p-3 border-r border-slate-200 last:border-0">
-                                {col.trim()}
+                                {renderFormattedText(col.trim())}
                               </td>
                             ))}
                           </tr>
@@ -196,7 +228,7 @@ export const GuideDetailPage = () => {
                 <ul key={index} className="space-y-2 pl-4 list-disc list-inside">
                   {items.map((it, iIdx) => (
                     <li key={iIdx} className="text-slate-600">
-                      {it.replace(/^[-*]|\d+\.\s*/, '').trim()}
+                      {renderFormattedText(it.replace(/^[-*]|\d+\.\s*/, '').trim())}
                     </li>
                   ))}
                 </ul>
@@ -206,7 +238,7 @@ export const GuideDetailPage = () => {
             // Standard Paragraph
             return (
               <p key={index} className="leading-relaxed text-slate-700">
-                {trimmed}
+                {renderFormattedText(trimmed)}
               </p>
             );
           })}

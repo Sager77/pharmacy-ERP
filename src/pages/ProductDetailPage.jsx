@@ -96,9 +96,15 @@ export const ProductDetailPage = () => {
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold">
-              <ShieldCheckIcon className="w-4 h-4 text-emerald-700" />
-              <span>Evidence-Based Report</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100/80 border border-amber-300 text-amber-900 font-semibold text-[11px]">
+                <AlertCircleIcon className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                <span>Volatility Warning: Checked Nov 2026 (Subject to Market Fluctuation)</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold shrink-0">
+                <ShieldCheckIcon className="w-4 h-4 text-emerald-700" />
+                <span>Evidence-Based Report</span>
+              </div>
             </div>
           </div>
         </header>
@@ -164,8 +170,8 @@ export const ProductDetailPage = () => {
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Target Retail Price Range [Observed]
                 </span>
-                <p className="text-sm font-bold text-slate-900">
-                  {product.pricingContext.split('.')[0]}.
+                <p className="text-sm font-bold text-slate-900 leading-snug">
+                  {product.pricingContext}
                 </p>
               </div>
 

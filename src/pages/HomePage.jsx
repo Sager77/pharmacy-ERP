@@ -1,95 +1,100 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { pharmacyInfo, categories, products, services, values } from '../data/pharmacyData';
+import { Link } from 'react-router-dom';
+import { siteConfig, categories, products, guides, methodologyPillars } from '../data/huntmoraData';
 import { ProductCard } from '../components/ProductCard';
+import { ArticleCard } from '../components/ArticleCard';
+import { SEO } from '../components/SEO';
 import { 
-  PhoneIcon, 
-  WhatsAppIcon, 
-  MapPinIcon, 
-  ClockIcon, 
-  ShieldCheckIcon, 
-  HeartPulseIcon, 
+  SearchIcon, 
   ArrowRightIcon, 
-  ChevronRightIcon, 
-  PillIcon, 
-  BabyIcon, 
-  SparklesIcon, 
-  ActivityIcon,
-  StethoscopeIcon,
-  TruckIcon,
+  ShieldCheckIcon, 
+  ActivityIcon, 
+  BookOpenIcon, 
+  LayersIcon, 
+  SparklesIcon,
+  HomeIcon,
+  LaptopIcon,
+  LeafIcon,
+  CompassIcon,
+  ClockIcon,
   CheckCircleIcon
 } from '../components/Icons';
 
-export const HomePage = ({ onSelectProduct }) => {
-  const navigate = useNavigate();
-  // Select top 4 featured products for homepage preview
-  const featuredProducts = products.filter(p => [1, 5, 9, 18].includes(p.id));
+export const HomePage = () => {
+  // Feature all flagship evidence-based product reports
+  const featuredProducts = products;
+  // Select educational guides
+  const latestGuides = guides;
 
-  const getCategoryIcon = (id) => {
-    switch(id) {
-      case 'medicines': return <PillIcon className="w-6 h-6 text-pharmacy-600" />;
-      case 'vitamins': return <HeartPulseIcon className="w-6 h-6 text-emerald-600" />;
-      case 'supplies': return <ShieldCheckIcon className="w-6 h-6 text-blue-600" />;
-      case 'baby': return <BabyIcon className="w-6 h-6 text-pink-500" />;
-      case 'personal': return <SparklesIcon className="w-6 h-6 text-purple-600" />;
-      case 'equipment': return <ActivityIcon className="w-6 h-6 text-teal-600" />;
-      default: return <PillIcon className="w-6 h-6 text-pharmacy-600" />;
+  const getCategoryIcon = (iconName) => {
+    switch(iconName) {
+      case 'HomeIcon': return <HomeIcon className="w-6 h-6 text-huntmora-600" />;
+      case 'ActivityIcon': return <ActivityIcon className="w-6 h-6 text-emerald-600" />;
+      case 'SparklesIcon': return <SparklesIcon className="w-6 h-6 text-amber-500" />;
+      case 'LaptopIcon': return <LaptopIcon className="w-6 h-6 text-blue-600" />;
+      case 'LeafIcon': return <LeafIcon className="w-6 h-6 text-teal-600" />;
+      case 'CompassIcon': return <CompassIcon className="w-6 h-6 text-indigo-600" />;
+      default: return <LayersIcon className="w-6 h-6 text-huntmora-600" />;
     }
   };
 
   return (
     <div className="space-y-20 pb-20">
+      <SEO 
+        title="Discover Products. Understand the Opportunity."
+        description="HuntMora is an independent product discovery publication helping digital entrepreneurs, ecommerce retailers, and product researchers investigate product viability, competition density, and consumer demand signals."
+        canonical="https://huntmora.com/"
+      />
+
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-pharmacy-50/70 via-white to-slate-50 pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-100">
+      <section className="relative overflow-hidden bg-gradient-to-b from-huntmora-50/60 via-white to-slate-50 pt-14 pb-20 lg:pt-24 lg:pb-32 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               {/* Trust Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pharmacy-100/80 border border-pharmacy-200 text-xs sm:text-sm font-semibold text-pharmacy-800">
-                <ShieldCheckIcon className="w-4 h-4 text-pharmacy-600" />
-                <span>Your Community Healthcare & Wellness Partner</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-huntmora-100/80 border border-huntmora-200 text-xs sm:text-sm font-semibold text-huntmora-800">
+                <ShieldCheckIcon className="w-4 h-4 text-huntmora-600" />
+                <span>Independent Ecommerce Product Research & Discovery</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-                Your Health, <br className="hidden sm:inline" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-pharmacy-600 to-teal-600">
-                  Our Priority.
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]">
+                Discover Products. <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-huntmora-600 via-indigo-600 to-emerald-600">
+                  Understand the Opportunity.
                 </span>
               </h1>
 
               {/* Introduction */}
               <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                Welcome to <strong className="text-slate-900">AZ Pharmacy</strong>, your destination for everyday healthcare, genuine medicines, wellness essentials, and personal care. We are committed to friendly guidance, high-quality products, and dependable service.
+                HuntMora provides rigorous, objective research reports on emerging consumer products. We analyze consumer demand signals, competitive saturation, unit economics, and operational feasibility so you can evaluate product ideas with evidence.
               </p>
 
               {/* Primary Action Buttons */}
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
-                <button
-                  onClick={() => navigate('/products')}
-                  className="px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-pharmacy-600 hover:bg-pharmacy-700 shadow-lg shadow-pharmacy-600/25 transition-all hover:-translate-y-0.5 flex items-center gap-2"
+                <Link
+                  to="/products"
+                  className="px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-huntmora-600 hover:bg-huntmora-700 shadow-lg shadow-huntmora-600/25 transition-all hover:-translate-y-0.5 flex items-center gap-2"
                 >
-                  <span>Explore Our Products</span>
-                  <ArrowRightIcon className="w-4 h-4" />
-                </button>
+                  <SearchIcon className="w-4 h-4" />
+                  <span>Browse Product Reports</span>
+                </Link>
 
-                <button
-                  onClick={() => navigate('/contact')}
-                  className="px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5"
+                <Link
+                  to="/guides"
+                  className="px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5 flex items-center gap-2"
                 >
-                  Contact Us
-                </button>
+                  <BookOpenIcon className="w-4 h-4 text-huntmora-600" />
+                  <span>Research Guides</span>
+                </Link>
 
-                <a
-                  href={`https://wa.me/${pharmacyInfo.whatsappRaw}?text=${encodeURIComponent("Hello AZ Pharmacy, I would like to inquire about medicine availability.")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5 flex items-center gap-2"
+                <Link
+                  to="/methodology"
+                  className="px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-600 hover:text-slate-900 transition-colors"
                 >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  <span>WhatsApp Inquiries</span>
-                </a>
+                  Our Methodology →
+                </Link>
               </div>
 
               {/* Trust Metric Badges */}
@@ -99,28 +104,28 @@ export const HomePage = ({ onSelectProduct }) => {
                     <ShieldCheckIcon className="w-5 h-5" />
                   </div>
                   <div className="text-left">
-                    <span className="block text-xs font-bold text-slate-900">100% Genuine</span>
-                    <span className="text-[11px] text-slate-500">Certified Sourcing</span>
+                    <span className="block text-xs font-bold text-slate-900">100% Editorial</span>
+                    <span className="text-[11px] text-slate-500">Zero Sponsored Bias</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-pharmacy-100 flex items-center justify-center text-pharmacy-600 shrink-0">
-                    <StethoscopeIcon className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-lg bg-huntmora-100 flex items-center justify-center text-huntmora-600 shrink-0">
+                    <LayersIcon className="w-5 h-5" />
                   </div>
                   <div className="text-left">
-                    <span className="block text-xs font-bold text-slate-900">Licensed</span>
-                    <span className="text-[11px] text-slate-500">Qualified Pharmacists</span>
+                    <span className="block text-xs font-bold text-slate-900">Multi-Channel</span>
+                    <span className="text-[11px] text-slate-500">Demand & Supply Signals</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 col-span-2 sm:col-span-1">
-                  <div className="w-9 h-9 rounded-lg bg-teal-100 flex items-center justify-center text-teal-600 shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
                     <ClockIcon className="w-5 h-5" />
                   </div>
                   <div className="text-left">
-                    <span className="block text-xs font-bold text-slate-900">Open 7 Days</span>
-                    <span className="text-[11px] text-slate-500">Morning till Night</span>
+                    <span className="block text-xs font-bold text-slate-900">Documented</span>
+                    <span className="text-[11px] text-slate-500">Dated & Sourced Facts</span>
                   </div>
                 </div>
               </div>
@@ -129,67 +134,44 @@ export const HomePage = ({ onSelectProduct }) => {
             {/* Right Card / Visual Showcase */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                {/* Decorative glow */}
-                <div className="absolute -top-6 -left-6 w-64 h-64 bg-pharmacy-400/20 rounded-full blur-3xl -z-10"></div>
-                <div className="absolute -bottom-6 -right-6 w-64 h-64 bg-teal-400/20 rounded-full blur-3xl -z-10"></div>
+                <div className="absolute -top-6 -left-6 w-64 h-64 bg-huntmora-400/20 rounded-full blur-3xl -z-10"></div>
+                <div className="absolute -bottom-6 -right-6 w-64 h-64 bg-emerald-400/20 rounded-full blur-3xl -z-10"></div>
 
                 <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 space-y-6">
-                  {/* Card Header */}
                   <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-pharmacy-600">
-                        Local Pharmacy Counter
+                      <span className="text-xs font-bold uppercase tracking-wider text-huntmora-600">
+                        Methodology at a Glance
                       </span>
-                      <h3 className="text-lg font-black text-slate-900">AZ Pharmacy Services</h3>
+                      <h3 className="text-lg font-black text-slate-900">How HuntMora Evaluates</h3>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                      Open Now
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                      Objective
                     </span>
                   </div>
 
-                  {/* Highlights List */}
                   <div className="space-y-4 text-sm">
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-pharmacy-50 flex items-center justify-center text-pharmacy-600 shrink-0 mt-0.5">
-                        <PillIcon className="w-4 h-4" />
+                    {methodologyPillars.map((p) => (
+                      <div key={p.step} className="flex items-start gap-3">
+                        <span className="w-7 h-7 rounded-lg bg-huntmora-50 text-huntmora-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                          {p.step}
+                        </span>
+                        <div>
+                          <strong className="text-slate-900 block font-semibold">{p.title}</strong>
+                          <p className="text-xs text-slate-500 leading-relaxed">{p.description.substring(0, 110)}...</p>
+                        </div>
                       </div>
-                      <div>
-                        <strong className="text-slate-900 block font-semibold">Prescription Dispensing</strong>
-                        <p className="text-xs text-slate-500">Handled by licensed pharmacists with thorough dosage checks.</p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0 mt-0.5">
-                        <WhatsAppIcon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <strong className="text-slate-900 block font-semibold">Instant Stock Availability Inquiries</strong>
-                        <p className="text-xs text-slate-500">Direct WhatsApp checks before you visit.</p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 shrink-0 mt-0.5">
-                        <ShieldCheckIcon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <strong className="text-slate-900 block font-semibold">Healthcare & First Aid Supplies</strong>
-                        <p className="text-xs text-slate-500">Everything needed for family care and medical readiness.</p>
-                      </div>
-                    </div>
+                    ))}
                   </div>
 
-                  {/* Fast Contact Action */}
                   <div className="pt-2">
-                    <a
-                      href={`tel:${pharmacyInfo.phoneRaw}`}
-                      className="w-full py-3 px-4 rounded-xl text-sm font-bold text-center text-pharmacy-700 bg-pharmacy-50 hover:bg-pharmacy-100 transition-colors flex items-center justify-center gap-2"
+                    <Link
+                      to="/methodology"
+                      className="w-full py-3 px-4 rounded-xl text-xs font-bold text-center text-huntmora-700 bg-huntmora-50 hover:bg-huntmora-100 transition-colors flex items-center justify-center gap-2"
                     >
-                      <PhoneIcon className="w-4 h-4" />
-                      <span>Call {pharmacyInfo.phone}</span>
-                    </a>
+                      <span>Read Complete Evaluation Methodology</span>
+                      <ArrowRightIcon className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -198,327 +180,162 @@ export const HomePage = ({ onSelectProduct }) => {
         </div>
       </section>
 
-      {/* 2. QUICK HIGHLIGHTS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-2xl bg-white border border-slate-100 pharmacy-card-shadow flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-pharmacy-100 text-pharmacy-600 flex items-center justify-center shrink-0">
-              <PillIcon className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-slate-900">Healthcare & Wellness Essentials</h3>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Comprehensive selection of everyday medicines, nutritional vitamins, supplements, and baby care essentials.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white border border-slate-100 pharmacy-card-shadow flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-              <HeartPulseIcon className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-slate-900">Friendly Customer Support</h3>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Attentive, qualified team ready to assist you in locating the right over-the-counter care products for your family.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white border border-slate-100 pharmacy-card-shadow flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
-              <WhatsAppIcon className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-slate-900">Convenient Phone & WhatsApp</h3>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Check medicine availability and product questions with a quick call or message before heading to our pharmacy.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. ABOUT AZ PHARMACY PREVIEW */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-900 rounded-3xl overflow-hidden p-8 sm:p-12 lg:p-16 text-white relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-pharmacy-400">
-                About AZ Pharmacy
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-snug">
-                Better health starts with trusted community care.
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                At AZ Pharmacy, we believe that better health starts with trusted care. Our goal is to make everyday healthcare products accessible while providing friendly and helpful customer service. From medicines and vitamins to personal care and medical supplies, we aim to help you find the products you need.
-              </p>
-              
-              <div className="pt-2">
-                <button
-                  onClick={() => navigate('/about')}
-                  className="px-5 py-3 rounded-xl text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition-all flex items-center gap-2"
-                >
-                  <span>Learn More About Us</span>
-                  <ArrowRightIcon className="w-4 h-4 text-pharmacy-600" />
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 bg-slate-800/80 rounded-2xl p-6 border border-slate-700/80 space-y-4">
-              <h3 className="text-base font-bold text-white border-b border-slate-700 pb-2">
-                Our Core Commitments
-              </h3>
-              <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
-                <li className="flex items-center gap-2.5">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Respectful, patient-focused customer care</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Properly sourced and verified medications</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Accurate, honest product information</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Accessible hours and convenient contact</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. PRODUCT CATEGORIES & FEATURED PRODUCTS PREVIEW */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      {/* 2. RESEARCH CATEGORIES GRID */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-pharmacy-600">
-              Browse Categories
+            <span className="text-xs font-bold uppercase tracking-wider text-huntmora-600">
+              Browse by Industry Sector
             </span>
-            <h2 className="text-3xl font-black text-slate-900 tracking-tight mt-1">
-              Explore Our Products
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
+              Product Research Categories
             </h2>
-            <p className="mt-2 text-sm text-slate-500 max-w-xl">
-              Discover our carefully curated healthcare, wellness, and personal care ranges.
-            </p>
           </div>
-
-          <button
-            onClick={() => navigate('/products')}
-            className="inline-flex items-center gap-2 text-sm font-bold text-pharmacy-600 hover:text-pharmacy-700 transition-colors"
+          <Link
+            to="/categories"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-huntmora-600 hover:text-huntmora-700"
           >
-            <span>View All Products</span>
+            <span>View All Categories</span>
             <ArrowRightIcon className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
 
-        {/* 6 Category Cards Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {categories.slice(1, 7).map((cat) => (
-            <div
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {categories.map((cat) => (
+            <Link
               key={cat.id}
-              onClick={() => navigate('/products')}
-              className="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-pharmacy-300 pharmacy-card-shadow transition-all duration-200 cursor-pointer group text-center flex flex-col items-center justify-center space-y-3"
+              to={`/categories/${cat.slug}`}
+              className="p-6 rounded-2xl bg-white border border-slate-200/80 huntmora-card-shadow hover:border-huntmora-300 transition-all group flex flex-col justify-between"
             >
-              <div className="w-12 h-12 rounded-xl bg-slate-50 group-hover:bg-pharmacy-50 flex items-center justify-center transition-colors">
-                {getCategoryIcon(cat.id)}
+              <div className="space-y-3">
+                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  {getCategoryIcon(cat.icon)}
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                    {cat.badge}
+                  </span>
+                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-huntmora-600 transition-colors">
+                    {cat.name}
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed">
+                  {cat.description}
+                </p>
               </div>
-              <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-pharmacy-600 transition-colors">
-                {cat.name}
-              </h3>
-            </div>
+
+              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-huntmora-600">
+                <span>Explore Reports</span>
+                <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
           ))}
         </div>
-
-        {/* Featured Products */}
-        <div className="space-y-6 pt-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xl font-bold text-slate-900">Featured Healthcare Essentials</h3>
-            <span className="text-xs text-slate-500">Contact counter to verify stock</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onSelectProduct={onSelectProduct}
-              />
-            ))}
-          </div>
-        </div>
       </section>
 
-      {/* 5. SERVICES PREVIEW */}
-      <section className="bg-slate-100/70 py-16 border-y border-slate-200/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-pharmacy-600">
-              Community Health Support
+      {/* 3. FEATURED PRODUCT REPORTS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
+              In-Depth Analysis
             </span>
-            <h2 className="text-3xl font-black text-slate-900 tracking-tight">
-              Our Pharmacy Services
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
+              Featured Product Research Reports
             </h2>
-            <p className="text-sm text-slate-600">
-              Learn about the healthcare support and dispensing services available at AZ Pharmacy.
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              Each report examines verified specifications, audience use cases, demand evidence, unit economics, and operational risks.
             </p>
           </div>
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-huntmora-600 hover:text-huntmora-700 shrink-0"
+          >
+            <span>All Products ({products.length})</span>
+            <ArrowRightIcon className="w-4 h-4" />
+          </Link>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.slice(0, 3).map((service) => (
-              <div 
-                key={service.id}
-                className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 pharmacy-card-shadow flex flex-col justify-between space-y-4"
-              >
-                <div>
-                  <span className="inline-block px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-pharmacy-50 text-pharmacy-700 mb-3">
-                    {service.badge}
-                  </span>
-                  <h3 className="text-lg font-bold text-slate-900">{service.title}</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
 
-                <div className="pt-2 border-t border-slate-100">
-                  <button
-                    onClick={() => navigate('/services')}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-pharmacy-600 hover:text-pharmacy-700 transition-colors"
-                  >
-                    <span>Read Details</span>
-                    <ChevronRightIcon className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))}
+      {/* 4. LATEST EDUCATIONAL GUIDES */}
+      <section className="bg-slate-100/70 py-16 border-y border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-huntmora-600">
+                Knowledge & Frameworks
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
+                Latest Product Research Guides
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                Actionable step-by-step methodologies on unit economics, review mining, and competitor benchmarking.
+              </p>
+            </div>
+            <Link
+              to="/guides"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-huntmora-600 hover:text-huntmora-700 shrink-0"
+            >
+              <span>View All Guides ({guides.length})</span>
+              <ArrowRightIcon className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="text-center pt-2">
-            <button
-              onClick={() => navigate('/services')}
-              className="px-6 py-3 rounded-xl text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all inline-flex items-center gap-2"
-            >
-              <span>Explore All Available Services</span>
-              <ArrowRightIcon className="w-4 h-4" />
-            </button>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {latestGuides.map((guide) => (
+              <ArticleCard key={guide.id} guide={guide} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 6. WHY CHOOSE AZ PHARMACY */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-pharmacy-600">
-            Dedicated To You
-          </span>
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
-            Why Choose AZ Pharmacy?
-          </h2>
-          <p className="text-sm text-slate-600">
-            We aim to make every visit comfortable, informative, and reliable.
+      {/* 5. RESEARCH LIMITATIONS & DATA FRESHNESS NOTE */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="p-6 sm:p-8 rounded-3xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+          <div className="flex items-center gap-2 text-amber-900 font-bold text-sm">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span>Important Notice Regarding Research Limitations & Commercial Data</span>
+          </div>
+          <p className="text-xs sm:text-sm text-amber-800/90 leading-relaxed">
+            Product research reports published by HuntMora are strictly informational. While our research team verifies physical specifications, benchmarks public retail prices, and audits search trends from public datasets, market conditions fluctuate. Supplier pricing, component availability, advertising costs, and customer demand can change without notice. A product being analyzed on HuntMora does not guarantee sales volume, commercial profitability, or business success. We encourage every founder to validate sample quality firsthand.
           </p>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 pharmacy-card-shadow space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-pharmacy-50 text-pharmacy-600 flex items-center justify-center font-bold">
-              01
-            </div>
-            <h3 className="text-base font-bold text-slate-900">Customer-Focused Service</h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              We take the time to listen and provide respectful, helpful assistance for your pharmacy needs.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 pharmacy-card-shadow space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
-              02
-            </div>
-            <h3 className="text-base font-bold text-slate-900">Healthcare Essentials</h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Access everyday healthcare, wellness, vitamins, and medical care products in one place.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 pharmacy-card-shadow space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
-              03
-            </div>
-            <h3 className="text-base font-bold text-slate-900">Convenient Communication</h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Reach us directly by phone or WhatsApp for prompt stock checks and general inquiries.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 pharmacy-card-shadow space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
-              04
-            </div>
-            <h3 className="text-base font-bold text-slate-900">Commitment to Quality</h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              We source genuine, authorized products from recognized pharmaceutical distributors.
-            </p>
-          </div>
-        </div>
       </section>
 
-      {/* 7. VISIT OR CONTACT US CALL-TO-ACTION */}
+      {/* 6. ABOUT PREVIEW & EDITORIAL MISSION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-pharmacy-600 to-teal-700 rounded-3xl p-8 sm:p-12 text-white shadow-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-teal-200">
-                Ready To Help You
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black">
-                Looking for a healthcare product or need information about availability?
-              </h2>
-              <p className="text-sm text-teal-100 max-w-xl">
-                Get in touch with AZ Pharmacy today. Our team is available by phone, WhatsApp, or in person at our store.
-              </p>
+        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 space-y-6">
+          <div className="max-w-3xl space-y-4">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-huntmora-900 text-huntmora-300 border border-huntmora-800">
+              About HuntMora
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+              An Independent Publication Dedicated to Ecommerce Clarity
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              We started HuntMora with a simple conviction: digital entrepreneurs deserve objective, evidence-based research rather than hyped claims of guaranteed winning products. We evaluate products on true unit economics, real physical logistics, and measurable demand.
+            </p>
+          </div>
 
-              <div className="pt-2 flex flex-wrap gap-4 text-sm font-medium">
-                <span className="inline-flex items-center gap-1.5">
-                  <PhoneIcon className="w-4 h-4 text-teal-200" />
-                  {pharmacyInfo.phone}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ClockIcon className="w-4 h-4 text-teal-200" />
-                  Open Mon–Fri: 8am–9pm
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
-              <a
-                href={`tel:${pharmacyInfo.phoneRaw}`}
-                className="w-full py-3.5 px-6 rounded-xl font-bold text-center text-pharmacy-900 bg-white hover:bg-slate-100 shadow-md transition-all flex items-center justify-center gap-2"
-              >
-                <PhoneIcon className="w-4 h-4 text-pharmacy-600" />
-                <span>Call Us Now</span>
-              </a>
-
-              <a
-                href={`https://wa.me/${pharmacyInfo.whatsappRaw}?text=${encodeURIComponent("Hello AZ Pharmacy, I would like to check availability for a medication.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 px-6 rounded-xl font-bold text-center text-white bg-emerald-600 hover:bg-emerald-700 shadow-md transition-all flex items-center justify-center gap-2"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>Message on WhatsApp</span>
-              </a>
-
-              <button
-                onClick={() => navigate('/contact')}
-                className="w-full py-3.5 px-6 rounded-xl font-bold text-center text-teal-100 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
-              >
-                Find Us on Map
-              </button>
-            </div>
+          <div className="pt-2 flex flex-wrap gap-4">
+            <Link
+              to="/about"
+              className="px-6 py-3 rounded-xl text-sm font-bold bg-white text-slate-900 hover:bg-slate-100 transition-colors"
+            >
+              Learn About Our Standards
+            </Link>
+            <Link
+              to="/contact"
+              className="px-6 py-3 rounded-xl text-sm font-bold bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 transition-colors"
+            >
+              Contact Editorial Desk
+            </Link>
           </div>
         </div>
       </section>

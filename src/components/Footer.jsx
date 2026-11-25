@@ -1,14 +1,14 @@
 import React from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { pharmacyInfo, categories } from '../data/pharmacyData';
+import { Link, useNavigate } from 'react-router-dom';
+import { siteConfig, categories } from '../data/huntmoraData';
 import { 
-  PhoneIcon, 
-  WhatsAppIcon, 
-  MapPinIcon, 
-  ClockIcon, 
-  CrossIcon, 
-  ShieldCheckIcon,
-  ChevronRightIcon
+  HuntMoraLogo, 
+  ShieldCheckIcon, 
+  ChevronRightIcon, 
+  MailIcon,
+  PhoneIcon,
+  BookOpenIcon,
+  CompassIcon
 } from './Icons';
 
 export const Footer = () => {
@@ -24,26 +24,24 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12 border-b border-slate-800">
-          {/* Col 1: Brand & Bio */}
+          {/* Col 1: Brand & Purpose */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-pharmacy-500 text-white flex items-center justify-center shadow-lg shadow-pharmacy-500/20">
-                <CrossIcon className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-xl font-black text-white">AZ</span>
-                <span className="text-xl font-bold text-pharmacy-400">Pharmacy</span>
+              <HuntMoraLogo className="w-10 h-10 rounded-xl shadow-lg shadow-huntmora-500/20" />
+              <div className="flex items-center gap-1">
+                <span className="text-xl font-black text-white">Hunt</span>
+                <span className="text-xl font-bold text-huntmora-400">Mora</span>
               </div>
             </div>
 
             <p className="text-sm text-slate-400 leading-relaxed">
-              Your destination for everyday healthcare, medicines, wellness, and personal care essentials. We are committed to serving our community with reliable products and friendly guidance.
+              An independent product discovery and market research publication. We help digital entrepreneurs, ecommerce sellers, and researchers investigate product ideas through evidence-based analysis and unit economic modeling.
             </p>
 
             <div className="pt-2">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-300">
                 <ShieldCheckIcon className="w-4 h-4 text-emerald-400" />
-                <span>Licensed Healthcare Provider</span>
+                <span>Independent Editorial Research</span>
               </div>
             </div>
           </div>
@@ -51,22 +49,24 @@ export const Footer = () => {
           {/* Col 2: Quick Links */}
           <div>
             <h3 className="text-white font-bold text-sm tracking-wider uppercase mb-4">
-              Quick Navigation
+              Publication Index
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
-                { to: '/',         label: 'Home Page' },
-                { to: '/about',    label: 'About AZ Pharmacy' },
-                { to: '/products', label: 'Explore Products' },
-                { to: '/services', label: 'Our Services' },
-                { to: '/contact',  label: 'Contact & Location' }
+                { to: '/', label: 'Home Page' },
+                { to: '/products', label: 'Product Database' },
+                { to: '/categories', label: 'Research Categories' },
+                { to: '/guides', label: 'Educational Guides' },
+                { to: '/methodology', label: 'Research Methodology' },
+                { to: '/about', label: 'About HuntMora' },
+                { to: '/contact', label: 'Contact & Inquiries' }
               ].map((link) => (
                 <li key={link.to}>
                   <button
                     onClick={() => handleNavClick(link.to)}
                     className="group inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
                   >
-                    <ChevronRightIcon className="w-3.5 h-3.5 text-slate-600 group-hover:text-pharmacy-400 transition-colors" />
+                    <ChevronRightIcon className="w-3.5 h-3.5 text-slate-600 group-hover:text-huntmora-400 transition-colors" />
                     <span>{link.label}</span>
                   </button>
                 </li>
@@ -74,68 +74,67 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Col 3: Product Categories */}
+          {/* Col 3: Research Categories */}
           <div>
             <h3 className="text-white font-bold text-sm tracking-wider uppercase mb-4">
-              Product Categories
+              Explore Categories
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {categories.slice(1, 7).map((cat) => (
+              {categories.map((cat) => (
                 <li key={cat.id}>
-                  <button
-                    onClick={() => handleNavClick('/products')}
+                  <Link
+                    to={`/categories/${cat.slug}`}
                     className="group inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
                   >
                     <ChevronRightIcon className="w-3.5 h-3.5 text-slate-600 group-hover:text-emerald-400 transition-colors" />
                     <span>{cat.name}</span>
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 4: Contact & Hours */}
+          {/* Col 4: Editorial Contact & Disclosures */}
           <div className="space-y-4">
             <h3 className="text-white font-bold text-sm tracking-wider uppercase mb-4">
-              Visit or Contact
+              Editorial Desk
             </h3>
             
             <div className="space-y-3 text-sm">
-              <div className="flex items-start gap-2.5 text-slate-400">
-                <MapPinIcon className="w-5 h-5 text-pharmacy-400 shrink-0 mt-0.5" />
-                <span>{pharmacyInfo.fullAddress}</span>
-              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Have a product research suggestion, dataset inquiry, or editorial correction? Contact our research team directly.
+              </p>
 
-              <div className="flex items-center gap-2.5">
-                <PhoneIcon className="w-4 h-4 text-pharmacy-400 shrink-0" />
+              <div className="flex items-center gap-2.5 pt-1">
+                <MailIcon className="w-4 h-4 text-huntmora-400 shrink-0" />
                 <a 
-                  href={`tel:${pharmacyInfo.phoneRaw}`} 
-                  className="text-white hover:text-pharmacy-300 font-medium transition-colors"
+                  href={`mailto:${siteConfig.editorialEmail}`} 
+                  className="text-white hover:text-huntmora-300 font-medium transition-colors text-xs"
                 >
-                  {pharmacyInfo.phone}
+                  {siteConfig.editorialEmail}
                 </a>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <WhatsAppIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a 
-                  href={`https://wa.me/${pharmacyInfo.whatsappRaw}?text=${encodeURIComponent("Hello AZ Pharmacy, I have an inquiry.")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
-                >
-                  WhatsApp: {pharmacyInfo.whatsapp}
-                </a>
-              </div>
-
-              <div className="pt-2 text-xs text-slate-400 space-y-1 border-t border-slate-800">
-                <div className="flex items-center gap-1.5 text-slate-300 font-medium">
-                  <ClockIcon className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Store Hours:</span>
+              {siteConfig.phone && (
+                <div className="flex items-center gap-2.5">
+                  <PhoneIcon className="w-4 h-4 text-huntmora-400 shrink-0" />
+                  <a 
+                    href={`tel:${siteConfig.phoneRaw}`} 
+                    className="text-white hover:text-huntmora-300 font-medium transition-colors text-xs"
+                  >
+                    {siteConfig.phone}
+                  </a>
                 </div>
-                <p className="pl-5 text-slate-400">{pharmacyInfo.hours.weekdays}</p>
-                <p className="pl-5 text-slate-400">{pharmacyInfo.hours.saturday}</p>
-                <p className="pl-5 text-slate-400">{pharmacyInfo.hours.sunday}</p>
+              )}
+
+              <div className="pt-3 border-t border-slate-800 space-y-2 text-xs text-slate-400">
+                <div className="flex items-center gap-1.5 text-slate-300 font-medium">
+                  <CompassIcon className="w-3.5 h-3.5 text-huntmora-400" />
+                  <span>Research Standards:</span>
+                </div>
+                <p className="text-slate-400 text-[11px] leading-relaxed">
+                  We publish objective specifications, demand indicators, and disclosed data limitations. We do not accept paid product rankings.
+                </p>
               </div>
             </div>
           </div>
@@ -144,25 +143,29 @@ export const Footer = () => {
         {/* Informational Disclaimer */}
         <div className="py-6 border-b border-slate-800 text-xs text-slate-400 leading-relaxed">
           <p>
-            <strong className="text-slate-300">Important Medical Disclaimer:</strong> AZ Pharmacy is a licensed local pharmacy. This website is for informational purposes only. The information provided is not intended to diagnose, treat, cure, or prevent any medical condition and does not substitute professional medical advice from a doctor or qualified healthcare professional. Prescription medications require a valid, verified prescription from an authorized practitioner before dispensing.
+            <strong className="text-slate-300">Research & Market Disclaimer:</strong> HuntMora is an informational research and product discovery publication. All product analyses, market trends, unit economic models, and supplier estimates are provided solely for educational and informational purposes. Listing or analyzing a product does not constitute commercial endorsement, financial advice, or a guarantee of commercial sales, customer demand, or profitability. Real market results depend on independent execution, pricing, supplier stability, and macroeconomic conditions.
           </p>
         </div>
 
-        {/* Bottom Bar: Copyright & Links */}
+        {/* Bottom Bar: Copyright & Legal Links */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} AZ Pharmacy. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} HuntMora. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <button onClick={() => handleNavClick('/about')} className="hover:text-white transition-colors">
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
-            </button>
+            </Link>
             <span>•</span>
-            <button onClick={() => handleNavClick('/services')} className="hover:text-white transition-colors">
+            <Link to="/terms" className="hover:text-white transition-colors">
               Terms of Service
-            </button>
+            </Link>
             <span>•</span>
-            <button onClick={() => handleNavClick('/contact')} className="hover:text-white transition-colors">
-              Store Directions
-            </button>
+            <Link to="/methodology" className="hover:text-white transition-colors">
+              Methodology
+            </Link>
+            <span>•</span>
+            <Link to="/contact" className="hover:text-white transition-colors">
+              Contact Us
+            </Link>
           </div>
         </div>
       </div>

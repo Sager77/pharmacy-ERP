@@ -2,7 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/><circle cx='11' cy='11' r='3' fill='%236366f1'/></svg>" />
+    <!-- Favicon & Search Engine Icons (Googlebot-Favicon Compliant) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HuntMora — Product Discovery & Ecommerce Market Research</title>
     <meta name="description" content="Explore objective product research reports, market competition analysis, consumer demand signals, and practical guides to evaluate ecommerce product ideas." />
@@ -14,11 +23,49 @@
     <meta property="og:site_name" content="HuntMora" />
     <meta property="og:title" content="HuntMora — Product Discovery & Ecommerce Market Research" />
     <meta property="og:description" content="Explore objective product research reports, market competition analysis, consumer demand signals, and practical guides to evaluate ecommerce product ideas." />
+    <meta property="og:image" content="https://huntmora.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="HuntMora — Product Discovery & Ecommerce Market Research" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="HuntMora — Product Discovery & Ecommerce Market Research" />
     <meta name="twitter:description" content="Explore objective product research reports, market competition analysis, consumer demand signals, and practical guides to evaluate ecommerce product ideas." />
+    <meta name="twitter:image" content="https://huntmora.com/og-image.png" />
+
+    <!-- Schema.org Organization with Logo (Google Search Logo & Knowledge Graph) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://huntmora.com/#organization",
+          "name": "HuntMora",
+          "url": "https://huntmora.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://huntmora.com/logo.png",
+            "width": 512,
+            "height": 512
+          },
+          "image": "https://huntmora.com/logo.png",
+          "email": "ssager348@gmail.com",
+          "description": "Independent ecommerce product research, competitive benchmarking, and market analysis publication."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://huntmora.com/#website",
+          "url": "https://huntmora.com",
+          "name": "HuntMora",
+          "publisher": {
+            "@id": "https://huntmora.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

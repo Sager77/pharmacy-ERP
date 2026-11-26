@@ -43,6 +43,7 @@ export const ProductDetailPage = () => {
         title={`${product.name} — Evidence-Based Research & Feasibility Report`}
         description={product.shortDescription}
         canonical={`https://huntmora.com/products/${product.slug}`}
+        image={product.image}
       />
 
       {/* Breadcrumb Navigation */}

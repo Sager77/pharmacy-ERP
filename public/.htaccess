@@ -1,6 +1,14 @@
 Options -MultiViews
 RewriteEngine On
 
+# ─── 0. Explicit MIME Types ───────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType image/x-icon .ico
+  AddType image/svg+xml .svg
+  AddType image/png .png
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
 # ─── 1. Force HTTPS (HTTP → HTTPS) ───────────────────────────────────────────
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
